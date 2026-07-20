@@ -61,7 +61,7 @@ export async function compile(
       filesGlob = `{${filesList}}.json`;
     }
     const filesPath = join(resolvedOptions.outputDir, filesGlob);
-    console.log(`PATH ${filesPath}`);
+    logger.log(`PATH ${filesPath}`);
     await typechain(filesPath, resolvedOptions.typechain.outDir, resolvedOptions.typechain.target);
     Loggy.succeed('compile-typechain', `Typechain artifacts generated with ${resolvedOptions.typechain.target}`);
   }
@@ -107,8 +107,8 @@ export async function compileWithTruffle(): Promise<undefined> {
     }
   } finally {
     Loggy.succeed(`compile-contracts`);
-    if (stdout) console.log(`Truffle output:\n ${stdout}`);
-    if (stderr) console.log(`Truffle output:\n ${stderr}`);
+    if (stdout) logger.log(`Truffle output:\n ${stdout}`);
+    if (stderr) logger.log(`Truffle output:\n ${stderr}`);
   }
 
   return;

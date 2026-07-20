@@ -4,7 +4,7 @@ const state: { silent: boolean } = {
 
 export default function log(...args: any[]): void {
   if (!state.silent && process.env.NODE_ENV !== 'test') {
-    console.log(...args);
+    logger.log(...args);
   }
 }
 
