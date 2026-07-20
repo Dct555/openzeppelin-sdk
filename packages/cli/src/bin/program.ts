@@ -36,7 +36,7 @@ program
   .on('option:verbose', () => Loggy.verbose(true))
   .on('option:silent', () => Loggy.silent(true))
   .on('--help', () =>
-    commandsList.forEach(c => console.log(`   ${chalk.bold(c.signature.padEnd(maxLength))}\t${c.description}\n`)),
+    commandsList.forEach(c => logger.log(`   ${chalk.bold(c.signature.padEnd(maxLength))}\t${c.description}\n`)),
   );
 
 export default program;
